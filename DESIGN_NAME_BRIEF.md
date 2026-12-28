@@ -50,6 +50,14 @@ DECIDED 2026-12-27 by Airen:
   the two ("This one is it"). Bottom glass tube arc removed at his direction
   (it connected nothing). Color scheme CORRECTED by Airen (2026-12-27, his own uploaded reference, saved as assets/logo-concepts/airen-color-reference.webp): pale ice-cyan clear glass — the S almost clear with only a soft cyan glow in its curves, the X flat bold vivid cyan, PECTRI clear glass with a faint tint. Deep/saturated versions were rejected ("way too much color"). Remaining edit, his call: make the X fully visible,
   formed like the text in a reference picture he is sending next.
+- LOGO LOCKED (2026-12-27 23:10): Airen's verdict on the final render —
+  "It's perfect." Final file: assets/spectrix-logo-final.webp. The design
+  evolved into the split layout: blade-style T-R-I in the X's cyan on the
+  left leading into the one big X (reads TRIX), solid-glass P-E-C in the
+  S's ice glass low on the right beside the S (reads SPEC), S-to-P gap set
+  to one letter-space, colors matched to his re-sent clean reference
+  (assets/logo-concepts/airen-color-scheme-reference-2.webp): pale ice-cyan
+  glass, lighter soft cyan X, clean airy finish.
 
 ## Recommended design direction
 Bright glass, mostly white surfaces, dark readable text, cyan accents (Airen's favourite colour is white; cyan is his established tech accent). Not a dark HUD and not a Messenger clone.
