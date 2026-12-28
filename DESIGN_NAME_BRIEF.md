@@ -81,3 +81,5 @@ Core surfaces:
 - Android only first (recommended), PC viewer/bridge second.
 
 - App icon DECIDED (2026-12-27 23:13): the emblem cut straight from the locked logo — same ribbon S, blade X, tilted orbit, no letters — "that's what the apps will look like." File: assets/spectielview-app-icon.webp. (Icon v1 rejected: different S, solid upright ring.)
+
+- Correction (2026-12-27 23:14): the SX emblem from the locked logo is the SPECTRIX brand mark. The SpectielView app icon must be DIFFERENT — a branch of the brand, same family, its own mark (Airen). Branch candidate: the logo's glass ribbon S and tilted orbit WITHOUT the X, one bright cyan glass sphere riding the orbit (assets/logo-concepts branch render 647cb917). The earlier spectielview-app-icon.webp (full emblem) stands as the brand emblem, not the app icon.
