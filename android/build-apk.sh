@@ -15,8 +15,8 @@ BM="build-manual"
 WORK="$BM/work"
 OUT="app/build/outputs/apk/debug"
 PKG="com.spectrix.spectielview"
-VCODE=2
-VNAME="0.1.1-m1fix"
+VCODE=3
+VNAME="0.2.0-m1live"
 
 rm -rf "$WORK"; mkdir -p "$WORK/res" "$WORK/gen" "$WORK/libgen" "$WORK/dex" "$OUT"
 
@@ -157,5 +157,5 @@ ls -lh "$OUT/app-debug.apk"
 "$BT/aapt2" dump badging "$OUT/app-debug.apk" | sed -n "1,4p"
 
 # --- Deliverable: bare filename at the repo root ------------------------------
-cp "$OUT/app-debug.apk" ../SpectielView2.apk
-sha256sum ../SpectielView2.apk
+cp "$OUT/app-debug.apk" ../SpectielView3.apk
+sha256sum ../SpectielView3.apk

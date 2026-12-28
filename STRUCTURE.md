@@ -54,5 +54,26 @@ the approved previews in assets/design-previews/.
   screen, kept together as one job. All other files are ≤258 lines.
   First live test (Airen's pick, Muse's recommendation): phone + PC in
   one room, two-way voice.
-- Next after M1: LiveKit Cloud free-tier signup (needs Airen present — key
-  acceptance), then the M1 live voice test, then M2 screen track.
+- M1-live: DONE 2026-12-28 (build side). `SpectielView3.apk` (0.2.0-m1live,
+  code 3; SHA-256 in android/BUILD_NOTES.md). Airen's LiveKit Cloud project
+  exists (free tier); when the server URL + token are saved in Settings,
+  entering the call screen now connects for real — microphone permission
+  asked in the plain Android flow, mic published, Connecting… → Connected
+  with a timer that counts from the actual connect, Mic toggles the real
+  microphone, End disconnects back to Contacts, and a failed connect shows
+  a plain-words Broken state with Try again / Back to Contacts instead of
+  crashing or hanging. No server saved = the exact M1 preview behaviour.
+  The connection itself lives in livekit/CallEngine.kt as a CallSession
+  class (the M1 create-only stub is gone). Also folded in from Airen's v2
+  phone screenshots: capability chips and type badges can no longer wrap
+  letter-by-letter (single-line chip text + FlowRow chip rows), and the
+  Settings About version is read from the package, never hardcoded.
+  File-size note (rule 5): screens/CallScreen.kt is now 464 lines — it
+  grew because one screen now carries two modes (server-free preview and
+  the real connection) with four live states (connecting, connected,
+  broken, permission-denied) on top of the sharing states; it is still one
+  job — the call screen — and the share card stays split out. All other
+  files are ≤270 lines.
+- Next: Airen's phone test of v3, then the first live voice test (phone +
+  PC in one room, two-way voice) against his LiveKit Cloud project, then
+  M2 screen track.

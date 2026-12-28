@@ -42,6 +42,15 @@ fun SettingsScreen(store: SettingsStore) {
     var url by remember { mutableStateOf(store.serverUrl) }
     var token by remember { mutableStateOf(store.token) }
     var savedTick by remember { mutableStateOf(false) }
+    // About shows the version the package actually carries — never hardcoded.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val realVersion = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        } catch (e: Exception) {
+            null
+        }
+    } ?: "—"
 
     Column(
         modifier = Modifier
@@ -100,7 +109,7 @@ fun SettingsScreen(store: SettingsStore) {
                 val configured = store.isConfigured()
                 Text(
                     when {
-                        savedTick && configured -> "Saved. A server is set — real calls come in the next build step."
+                        savedTick && configured -> "Saved. A server is set — calls now connect for real."
                         savedTick -> "Saved. No server set yet, so calls stay in preview."
                         configured -> "A server is saved on this device."
                         else -> "No server saved yet."
@@ -120,7 +129,7 @@ fun SettingsScreen(store: SettingsStore) {
                 Text("About", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Ink)
                 Spacer(Modifier.height(6.dp))
                 Text("SpectielView by Spectrix", fontSize = 14.sp, color = Ink)
-                Text("Version 0.1.0-m1 (M1 skeleton)", fontSize = 13.sp, color = InkSoft)
+                Text("Version $realVersion", fontSize = 13.sp, color = InkSoft)
                 Text("Created by Aaron Hatfield (Airen). Clean-room design.", fontSize = 13.sp, color = InkSoft)
             }
         }

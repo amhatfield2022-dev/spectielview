@@ -1,5 +1,83 @@
 # BUILD_NOTES.md — SpectielView M1 build record
 
+## v3 — SpectielView3.apk (M1-live: real LiveKit connection)
+
+- **APK:** `~/workspace/muse-call/SpectielView3.apk` (bare filename)
+- **SHA-256:** `f8d3642363226aa2259b58c728c378f51544199aef41f8a48feee25bf1672bb6`
+- **Badging (aapt2 dump badging on the delivered file):** package
+  `com.spectrix.spectielview`, versionCode 3, versionName `0.2.0-m1live`,
+  minSdk 26, targetSdk 35; RECORD_AUDIO among the merged permissions;
+  launchable activity MainActivity. `apksigner verify` passes (same local
+  debug key as v1/v2; SpectielView1/2.apk left untouched on disk).
+- **What changed:**
+  - `livekit/CallEngine.kt` rewritten: the M1 stub object is now a
+    `CallSession` class (162 lines) owning a LiveKit Room + coroutine scope.
+    `start(url, token)` connects and publishes the microphone
+    (`setMicrophoneEnabled(true)`); connection outcome is exposed as
+    StateFlows (`phase` Idle/Connecting/Connected/Failed, `failureReason`,
+    `micEnabled`, `connectedAtMillis`). Room events are watched:
+    FailedToConnect and an unexpected Disconnected land in Failed with a
+    plain-words reason; Reconnecting/Reconnected map back to
+    Connecting/Connected. `setMic()` toggles the real microphone;
+    `end()` disconnects. Nothing throws to the UI.
+  - `screens/CallScreen.kt` is driven by that real state when a server is
+    saved: entering the screen requests RECORD_AUDIO (plain Android flow);
+    denied → a plain-words "Microphone permission needed" state with a
+    Try again button, never a crash. Connecting… → Connected (green chip),
+    timer counts from `connectedAtMillis` (the actual connect moment).
+    Mic toggles the real mic while connected. End disconnects (plus a
+    DisposableEffect safety disconnect on leaving the screen) and returns
+    to Contacts. Connect failure → Broken banner with the plain-words
+    reason + Try again / Back to Contacts. With NO server saved the screen
+    is byte-for-byte the M1 preview behaviour ("Not connected to a server
+    yet", local toggles, counting timer). Share Screen keeps its M1 local
+    confirmation/banner behaviour (real screen track is M2).
+  - MainActivity: the M1 "warm up the engine" stub on Call Muse is gone;
+    the Call screen receives the SettingsStore and drives everything.
+  - Queued v2 phone flaws fixed: (a) `shared/Components.kt` InfoChip and
+    TypeBadge text is now single-line (`maxLines = 1, softWrap = false`)
+    and the Contacts chip rows are FlowRows, so "Can see screen", "Video"
+    and "Room" can no longer stack letter-by-letter — a chip that doesn't
+    fit moves down whole. (b) Settings About reads the version from the
+    package (`PackageManager.getPackageInfo().versionName`) — it shows
+    0.2.0-m1live, and can never go stale again. The stale Settings line
+    "real calls come in the next build step" now says calls connect for
+    real.
+  - No server URL, token, or key exists anywhere in the source tree
+    (grep-verified); Settings fields remain their only home. The repo also
+    gained a `private/` .gitignore entry this stage.
+- **Verification evidence (static, on the delivered APK):**
+  - Build guard fired green during the build ("guard ok: app R class
+    present in dex") — the v2 R-class lesson held.
+  - All 3 dexes parse cleanly under dexdump; 26,846 classes defined with
+    zero duplicates (v2: 26,829). All 13 R outer + 46 R inner classes
+    defined, including `com.spectrix.spectielview.R$drawable`.
+  - LiveKit connect classes present (Room, LiveKit, RoomEvent$FailedToConnect,
+    CallSession, CallPhase). Bytecode audit of the compiled CallSession
+    (javap): `LiveKit.create` → `Room.connect(url, token, ConnectOptions)`
+    → `LocalParticipant.setMicrophoneEnabled(true)` in start; setMic calls
+    setMicrophoneEnabled; end calls Room.disconnect.
+  - Launch path re-audited: MainActivity → Contacts touches no LiveKit code
+    (CallSession is only constructed when the Call screen opens, and its
+    constructor creates no Room; LiveKit.create runs only inside start(),
+    which runs only after the user enters a call with a server saved and
+    grants the microphone permission).
+  - Connect path audited in code end to end: permission check/request →
+    session.start → Connecting → (connect + mic publish) → Connected /
+    Failed-with-reason → End/dispose disconnects.
+  - Build note: the full pipeline run took ~19 minutes wall-clock this
+    time (vs ~8 for v2) because the machine was shared with Jarvis builds;
+    d8 is the long pole under contention. No pipeline changes resulted.
+- **What is NOT proven:** still no Android emulator in this machine's SDK,
+  so no instrumented launch or live call was possible here. Whether the
+  connect actually completes against Airen's LiveKit Cloud project, whether
+  the saved token is accepted, and real two-way audio are **phone-only**
+  checks — the agreed first live test (phone + PC, same room, voice both
+  ways) decides them. Non-Muse contacts (Wife / Living Room PC / Family
+  Room) still show the preview snackbar: the saved token is a single room
+  token for the Muse call flow, and per-contact rooms were out of this
+  stage's frozen scope.
+
 ## M1 LAUNCH FAILURE (v1) — root cause found and fixed in v2
 
 **Failure (reported by Airen from his phone, 2026-12-28):** SpectielView1.apk

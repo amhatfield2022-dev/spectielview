@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,6 +57,7 @@ import com.spectrix.spectielview.shared.TypeBadge
  * Matches the approved Contacts preview: eye-mark header, "visible as" card,
  * Muse (AI) first, then Wife (Human), Living Room PC (Device), Family Room.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ContactsScreen(
     onOpenMuse: () -> Unit,
@@ -140,7 +143,12 @@ fun ContactsScreen(
                         TypeBadge("AI")
                     }
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    // FlowRow: if the chips don't fit beside the Call pill they
+                    // move down as whole chips — never squeezed letter-by-letter.
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
                         InfoChip("Voice", Icons.Filled.Mic)
                         InfoChip("Can see screen", Icons.Filled.Visibility, tinted = true)
                     }
@@ -208,6 +216,7 @@ private fun PresenceDot() {
     Box(modifier = Modifier.size(9.dp).clip(CircleShape).background(PresenceGreen))
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ContactRow(
     icon: ImageVector,
@@ -239,7 +248,10 @@ private fun ContactRow(
                 }
                 if (chips.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
                         chips.forEach { (label, chipIcon) -> InfoChip(label, chipIcon) }
                     }
                 }

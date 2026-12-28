@@ -57,7 +57,10 @@ fun InfoChip(text: String, icon: ImageVector? = null, tinted: Boolean = false) {
             Icon(icon, contentDescription = null, tint = Cyan, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(4.dp))
         }
-        Text(text, fontSize = 13.sp, color = Ink, fontWeight = FontWeight.Medium)
+        // One line, never wrapped: a squeezed chip must overflow as a unit,
+        // not stack its letters vertically (v2 phone screenshots).
+        Text(text, fontSize = 13.sp, color = Ink, fontWeight = FontWeight.Medium,
+            maxLines = 1, softWrap = false)
     }
 }
 
@@ -70,7 +73,8 @@ fun TypeBadge(text: String, color: Color = Cyan) {
             .background(color.copy(alpha = 0.14f))
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
-        Text(text, fontSize = 12.sp, color = color, fontWeight = FontWeight.Bold)
+        Text(text, fontSize = 12.sp, color = color, fontWeight = FontWeight.Bold,
+            maxLines = 1, softWrap = false)
     }
 }
 

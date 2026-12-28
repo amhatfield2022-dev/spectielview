@@ -25,7 +25,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.spectrix.spectielview.data.SettingsStore
-import com.spectrix.spectielview.livekit.CallEngine
 import com.spectrix.spectielview.screens.CallScreen
 import com.spectrix.spectielview.screens.CallsScreen
 import com.spectrix.spectielview.screens.ContactsScreen
@@ -44,7 +43,7 @@ class MainActivity : ComponentActivity() {
         val permissionsStore = com.spectrix.spectielview.data.PermissionsStore(this)
         setContent {
             SpectielViewTheme {
-                SpectielApp(store = store, permissionsStore = permissionsStore, onPrepareEngine = { CallEngine.prepareRoom(this) })
+                SpectielApp(store = store, permissionsStore = permissionsStore)
             }
         }
     }
@@ -58,7 +57,7 @@ class MainActivity : ComponentActivity() {
  * Share Screen on the call screen opens the share-confirmation card.
  */
 @Composable
-private fun SpectielApp(store: SettingsStore, permissionsStore: com.spectrix.spectielview.data.PermissionsStore, onPrepareEngine: () -> Any?) {
+private fun SpectielApp(store: SettingsStore, permissionsStore: com.spectrix.spectielview.data.PermissionsStore) {
     var tab by remember { mutableStateOf(Tab.Contacts) }
     var route by remember { mutableStateOf(Route.Contacts) }
     val snackbar = remember { SnackbarHostState() }
@@ -109,17 +108,10 @@ private fun SpectielApp(store: SettingsStore, permissionsStore: com.spectrix.spe
             Route.Permissions -> PermissionsScreen(
                 store = permissionsStore,
                 onBack = { route = Route.Contacts },
-                onCallMuse = {
-                    // If a server is configured, warm up the LiveKit engine (no connect in M1).
-                    if (store.isConfigured()) {
-                        val room = onPrepareEngine()
-                        CallEngine.release(room as? io.livekit.android.room.Room)
-                    }
-                    route = Route.Call
-                }
+                onCallMuse = { route = Route.Call }
             )
             Route.Call -> CallScreen(
-                serverConfigured = store.isConfigured(),
+                store = store,
                 onEnd = { route = Route.Contacts }
             )
         }
