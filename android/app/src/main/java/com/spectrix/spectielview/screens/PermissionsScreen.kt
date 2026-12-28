@@ -49,14 +49,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.spectrix.spectielview.ui.Cyan
-import com.spectrix.spectielview.ui.CyanPale
-import com.spectrix.spectielview.ui.GlassCard
-import com.spectrix.spectielview.ui.Ink
-import com.spectrix.spectielview.ui.InkSoft
-import com.spectrix.spectielview.ui.MuseOrb
-import com.spectrix.spectielview.ui.PresenceGreen
-import com.spectrix.spectielview.ui.TypeBadge
+import com.spectrix.spectielview.shared.Cyan
+import com.spectrix.spectielview.shared.CyanPale
+import com.spectrix.spectielview.shared.GlassCard
+import com.spectrix.spectielview.shared.Ink
+import com.spectrix.spectielview.shared.InkSoft
+import com.spectrix.spectielview.shared.MuseOrb
+import com.spectrix.spectielview.shared.PresenceGreen
+import com.spectrix.spectielview.shared.TypeBadge
 
 /**
  * Muse's AI contact / permission card — matches the approved preview.
@@ -64,12 +64,12 @@ import com.spectrix.spectielview.ui.TypeBadge
  * Sharing sessions = "Ask me every time". All local UI state in M1.
  */
 @Composable
-fun PermissionsScreen(onBack: () -> Unit, onCallMuse: () -> Unit) {
-    var seeScreen by remember { mutableStateOf(true) }
-    var speak by remember { mutableStateOf(true) }
-    var rememberSeen by remember { mutableStateOf(false) }
-    var useTools by remember { mutableStateOf(false) }
-    var sessionChoice by remember { mutableStateOf(0) } // 0 = ask every time
+fun PermissionsScreen(store: com.spectrix.spectielview.data.PermissionsStore, onBack: () -> Unit, onCallMuse: () -> Unit) {
+    var seeScreen by remember { mutableStateOf(store.seeScreen) }
+    var speak by remember { mutableStateOf(store.speak) }
+    var rememberSeen by remember { mutableStateOf(store.remember) }
+    var useTools by remember { mutableStateOf(store.useTools) }
+    var sessionChoice by remember { mutableStateOf(store.sharingMode) } // 0 = ask every time
 
     Column(
         modifier = Modifier
@@ -127,10 +127,10 @@ fun PermissionsScreen(onBack: () -> Unit, onCallMuse: () -> Unit) {
                     Text("Permissions", fontSize = 13.sp, color = Cyan)
                 }
                 Spacer(Modifier.height(8.dp))
-                PermissionToggle(Icons.Filled.Monitor, "See my screen when I share it", "Only when you tap Share screen", seeScreen) { seeScreen = it }
-                PermissionToggle(Icons.Filled.Mic, "Speak during calls", "Muse can talk and respond out loud", speak) { speak = it }
-                PermissionToggle(Icons.Filled.Visibility, "Remember what it sees", "Save details from shared screen for later", rememberSeen) { rememberSeen = it }
-                PermissionToggle(Icons.Filled.Tune, "Use my tools", "Let Muse open apps and take actions for you", useTools) { useTools = it }
+                PermissionToggle(Icons.Filled.Monitor, "See my screen when I share it", "Only when you tap Share screen", seeScreen) { seeScreen = it; store.seeScreen = it }
+                PermissionToggle(Icons.Filled.Mic, "Speak during calls", "Muse can talk and respond out loud", speak) { speak = it; store.speak = it }
+                PermissionToggle(Icons.Filled.Visibility, "Remember what it sees", "Save details from shared screen for later", rememberSeen) { rememberSeen = it; store.remember = it }
+                PermissionToggle(Icons.Filled.Tune, "Use my tools", "Let Muse open apps and take actions for you", useTools) { useTools = it; store.useTools = it }
             }
         }
 
@@ -147,17 +147,17 @@ fun PermissionsScreen(onBack: () -> Unit, onCallMuse: () -> Unit) {
                     title = "Ask me every time",
                     subtitle = "I'll ask before Muse can see your screen",
                     selected = sessionChoice == 0
-                ) { sessionChoice = 0 }
+                ) { sessionChoice = 0; store.sharingMode = 0 }
                 SessionOption(
                     title = "Allow for this call only",
                     subtitle = "No need to ask again during this call",
                     selected = sessionChoice == 1
-                ) { sessionChoice = 1 }
+                ) { sessionChoice = 1; store.sharingMode = 1 }
                 SessionOption(
                     title = "Don't allow",
                     subtitle = "Muse won't see your screen",
                     selected = sessionChoice == 2
-                ) { sessionChoice = 2 }
+                ) { sessionChoice = 2; store.sharingMode = 2 }
                 Spacer(Modifier.height(10.dp))
                 Row(
                     modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(CyanPale).padding(12.dp),

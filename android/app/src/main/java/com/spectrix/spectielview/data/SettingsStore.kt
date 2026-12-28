@@ -3,9 +3,10 @@ package com.spectrix.spectielview.data
 import android.content.Context
 
 /**
- * Local-only settings (SharedPreferences). Holds the LiveKit server URL and
- * access token the user types in Settings. Nothing leaves the device; the M1
- * skeleton never requires a server to be configured.
+ * Server settings persistence — the only place the LiveKit server URL and
+ * token are saved/loaded (AGENTS.md rule 3). Keys are the registered ones:
+ * `server_url`, `server_token`. Nothing leaves the device; the M1 skeleton
+ * never requires a server to be configured.
  */
 class SettingsStore(context: Context) {
     private val prefs = context.getSharedPreferences("spectielview_settings", Context.MODE_PRIVATE)
@@ -21,7 +22,7 @@ class SettingsStore(context: Context) {
     fun isConfigured(): Boolean = serverUrl.isNotBlank() && token.isNotBlank()
 
     private companion object {
-        const val KEY_URL = "livekit_url"
-        const val KEY_TOKEN = "livekit_token"
+        const val KEY_URL = "server_url"
+        const val KEY_TOKEN = "server_token"
     }
 }

@@ -41,14 +41,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.spectrix.spectielview.R
-import com.spectrix.spectielview.ui.CallPill
-import com.spectrix.spectielview.ui.GlassCard
-import com.spectrix.spectielview.ui.InfoChip
-import com.spectrix.spectielview.ui.Ink
-import com.spectrix.spectielview.ui.InkSoft
-import com.spectrix.spectielview.ui.MuseOrb
-import com.spectrix.spectielview.ui.PresenceGreen
-import com.spectrix.spectielview.ui.TypeBadge
+import com.spectrix.spectielview.shared.CallPill
+import com.spectrix.spectielview.shared.GlassCard
+import com.spectrix.spectielview.shared.InfoChip
+import com.spectrix.spectielview.shared.Ink
+import com.spectrix.spectielview.shared.InkSoft
+import com.spectrix.spectielview.shared.MuseOrb
+import com.spectrix.spectielview.shared.PresenceGreen
+import com.spectrix.spectielview.shared.TypeBadge
 
 /**
  * Contacts — the app's home screen and launch destination.
@@ -148,7 +148,7 @@ fun ContactsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         PresenceDot()
                         Spacer(Modifier.width(6.dp))
-                        Text("Available", fontSize = 13.sp, color = InkSoft)
+                        Text(com.spectrix.spectielview.data.Contacts.muse.status, fontSize = 13.sp, color = InkSoft)
                     }
                 }
                 CallPill(onClick = onOpenMuse)
@@ -158,31 +158,31 @@ fun ContactsScreen(
         Spacer(Modifier.height(12.dp))
         ContactRow(
             icon = Icons.Filled.Person,
-            name = "Wife",
+            name = com.spectrix.spectielview.data.Contacts.others[0].name,
             badge = "Human",
             chips = listOf("Voice" to Icons.Filled.Mic, "Video" to Icons.Filled.Videocam),
-            status = "At home",
-            online = false,
+            status = com.spectrix.spectielview.data.Contacts.others[0].status,
+            online = com.spectrix.spectielview.data.Contacts.others[0].online,
             onCall = onUnavailableCall
         )
         Spacer(Modifier.height(12.dp))
         ContactRow(
             icon = Icons.Filled.Monitor,
-            name = "Living Room PC",
+            name = com.spectrix.spectielview.data.Contacts.others[1].name,
             badge = "Device",
             chips = emptyList(),
-            status = "Windows • Online",
-            online = true,
+            status = com.spectrix.spectielview.data.Contacts.others[1].status,
+            online = com.spectrix.spectielview.data.Contacts.others[1].online,
             onCall = onUnavailableCall
         )
         Spacer(Modifier.height(12.dp))
         ContactRow(
             icon = Icons.Filled.Home,
-            name = "Family Room",
+            name = com.spectrix.spectielview.data.Contacts.others[2].name,
             badge = "Room",
             chips = emptyList(),
-            status = "2 devices • Shared",
-            online = false,
+            status = com.spectrix.spectielview.data.Contacts.others[2].status,
+            online = com.spectrix.spectielview.data.Contacts.others[2].online,
             onCall = onUnavailableCall
         )
 
@@ -192,7 +192,7 @@ fun ContactsScreen(
                 modifier = Modifier.padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(Icons.Filled.Visibility, contentDescription = null, tint = com.spectrix.spectielview.ui.Cyan)
+                Icon(Icons.Filled.Visibility, contentDescription = null, tint = com.spectrix.spectielview.shared.Cyan)
                 Spacer(Modifier.width(10.dp))
                 Column {
                     Text("Visible to your contacts", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Ink)
@@ -228,7 +228,7 @@ private fun ContactRow(
                     .background(Brush.radialGradient(listOf(Color.White, Color(0xFFD9F2FC)))),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(icon, contentDescription = name, tint = com.spectrix.spectielview.ui.Cyan, modifier = Modifier.size(28.dp))
+                Icon(icon, contentDescription = name, tint = com.spectrix.spectielview.shared.Cyan, modifier = Modifier.size(28.dp))
             }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {

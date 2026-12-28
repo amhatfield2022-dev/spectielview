@@ -1,4 +1,4 @@
-package com.spectrix.spectielview.ui
+package com.spectrix.spectielview.shared
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
@@ -7,9 +7,9 @@ import androidx.compose.ui.graphics.Color
 
 // Bright glass palette from the approved design previews:
 // white surfaces, dark readable ink, cyan accents.
-val Ink = Color(0xFF0A2540)
+val Ink = Color(0xFF0B2239)
 val InkSoft = Color(0xFF54707F)
-val Cyan = Color(0xFF00A9DC)
+val Cyan = Color(0xFF19BFFF)
 val CyanBright = Color(0xFF29B6EC)
 val CyanPale = Color(0xFFE3F4FB)
 val GlassBorder = Color(0xFFD9EDF5)

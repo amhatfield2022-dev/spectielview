@@ -31,41 +31,42 @@ import com.spectrix.spectielview.screens.CallsScreen
 import com.spectrix.spectielview.screens.ContactsScreen
 import com.spectrix.spectielview.screens.PermissionsScreen
 import com.spectrix.spectielview.screens.SettingsScreen
-import com.spectrix.spectielview.ui.SpectielViewTheme
+import com.spectrix.spectielview.shared.SpectielViewTheme
 import kotlinx.coroutines.launch
 
 private enum class Tab { Contacts, Calls, Settings }
-private enum class Route { Home, Permissions, Call }
+private enum class Route { Contacts, Permissions, Call }
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val store = SettingsStore(this)
+        val permissionsStore = com.spectrix.spectielview.data.PermissionsStore(this)
         setContent {
             SpectielViewTheme {
-                SpectielApp(store = store, onPrepareEngine = { CallEngine.prepareRoom(this) })
+                SpectielApp(store = store, permissionsStore = permissionsStore, onPrepareEngine = { CallEngine.prepareRoom(this) })
             }
         }
     }
 }
 
 /**
- * Launch path audit: the app opens straight to Route.Home with Tab.Contacts —
+ * Launch path audit: the app opens straight to Route.Contacts with Tab.Contacts —
  * the Contacts screen — with no tap, login, or server needed.
  *
  * Flow: Contacts -> tap Muse -> Permissions -> Call Muse -> Call screen.
  * Share Screen on the call screen opens the share-confirmation card.
  */
 @Composable
-private fun SpectielApp(store: SettingsStore, onPrepareEngine: () -> Any?) {
+private fun SpectielApp(store: SettingsStore, permissionsStore: com.spectrix.spectielview.data.PermissionsStore, onPrepareEngine: () -> Any?) {
     var tab by remember { mutableStateOf(Tab.Contacts) }
-    var route by remember { mutableStateOf(Route.Home) }
+    var route by remember { mutableStateOf(Route.Contacts) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
     Box(modifier = Modifier.fillMaxSize()) {
         when (route) {
-            Route.Home -> Scaffold(
+            Route.Contacts -> Scaffold(
                 bottomBar = {
                     NavigationBar {
                         NavigationBarItem(
@@ -106,7 +107,8 @@ private fun SpectielApp(store: SettingsStore, onPrepareEngine: () -> Any?) {
                 }
             }
             Route.Permissions -> PermissionsScreen(
-                onBack = { route = Route.Home },
+                store = permissionsStore,
+                onBack = { route = Route.Contacts },
                 onCallMuse = {
                     // If a server is configured, warm up the LiveKit engine (no connect in M1).
                     if (store.isConfigured()) {
@@ -118,7 +120,7 @@ private fun SpectielApp(store: SettingsStore, onPrepareEngine: () -> Any?) {
             )
             Route.Call -> CallScreen(
                 serverConfigured = store.isConfigured(),
-                onEnd = { route = Route.Home }
+                onEnd = { route = Route.Contacts }
             )
         }
     }

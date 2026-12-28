@@ -26,11 +26,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.spectrix.spectielview.data.SettingsStore
-import com.spectrix.spectielview.ui.Cyan
-import com.spectrix.spectielview.ui.GlassCard
-import com.spectrix.spectielview.ui.Ink
-import com.spectrix.spectielview.ui.InkSoft
-import com.spectrix.spectielview.ui.PresenceGreen
+import com.spectrix.spectielview.shared.Cyan
+import com.spectrix.spectielview.shared.GlassCard
+import com.spectrix.spectielview.shared.Ink
+import com.spectrix.spectielview.shared.InkSoft
+import com.spectrix.spectielview.shared.PresenceGreen
 
 /**
  * Settings — includes the LiveKit server entry (URL + token, saved locally).

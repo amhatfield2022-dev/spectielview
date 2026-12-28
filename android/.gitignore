@@ -3,3 +3,11 @@ local.properties
 app/build/
 build/
 *.apk
+build-manual/deps/
+build-manual/aarx/
+build-manual/work/
+build-manual/pomcache/
+build-manual/build.log
+build-manual/resolve.log
+signing/
+/**/~/

@@ -1,4 +1,4 @@
-package com.spectrix.spectielview.ui
+package com.spectrix.spectielview.shared
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
