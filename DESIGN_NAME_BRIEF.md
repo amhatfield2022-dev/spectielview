@@ -79,3 +79,5 @@ Core surfaces:
 - Pick a name/design direction: Relay (clean mainstream), Conduit (futuristic agent/node), or Halo (warm ring/presence).
 - First contacts for MVP: just Airen + Muse agent + his PC/device, or include family humans from the start?
 - Android only first (recommended), PC viewer/bridge second.
+
+- App icon DECIDED (2026-12-27 23:13): the emblem cut straight from the locked logo — same ribbon S, blade X, tilted orbit, no letters — "that's what the apps will look like." File: assets/spectielview-app-icon.webp. (Icon v1 rejected: different S, solid upright ring.)
