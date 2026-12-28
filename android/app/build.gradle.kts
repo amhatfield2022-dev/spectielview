@@ -11,8 +11,8 @@ android {
         applicationId = "com.spectrix.spectielview"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-m1"
+        versionCode = 2
+        versionName = "0.1.1-m1fix"
     }
     buildTypes {
         release {

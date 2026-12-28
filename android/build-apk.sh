@@ -15,8 +15,8 @@ BM="build-manual"
 WORK="$BM/work"
 OUT="app/build/outputs/apk/debug"
 PKG="com.spectrix.spectielview"
-VCODE=1
-VNAME="0.1.0-m1"
+VCODE=2
+VNAME="0.1.1-m1fix"
 
 rm -rf "$WORK"; mkdir -p "$WORK/res" "$WORK/gen" "$WORK/libgen" "$WORK/dex" "$OUT"
 
@@ -91,8 +91,21 @@ mapfile -t SRCS < "$WORK/sources.txt"
   -Xplugin="$BM/deps/kotlin-compose-compiler-plugin-embeddable-2.0.20.jar" \
   -d "$WORK/classes.jar" "${SRCS[@]}"
 
+# --- R classes: compile the generated .java for real -------------------------
+# K2JVMCompiler READS .java sources for symbols but emits NO bytecode for
+# them (Gradle pairs it with javac; this pipeline originally did not). In the
+# M1 build every R class — the app's own com.spectrix.spectielview.R and all
+# library R classes from gen_lib_r.py — was therefore missing from the dex,
+# and the first composition (ContactsScreen: painterResource(R.drawable
+# .eye_mark)) died with NoClassDefFoundError before the first frame. Compile
+# the R sources with javac and put them FIRST in the dex inputs.
+mkdir -p "$WORK/javaclasses"
+find "$WORK/gen" "$WORK/libgen" -name '*.java' > "$WORK/jsources.txt"
+"$JAVA_HOME/bin/javac" --release 17 -cp "$AJAR" -d "$WORK/javaclasses" @"$WORK/jsources.txt"
+"$JAVA_HOME/bin/jar" cf "$WORK/r-classes.jar" -C "$WORK/javaclasses" .
+
 # --- Dex ---------------------------------------------------------------------
-DEX_INPUTS=("$WORK/classes.jar")
+DEX_INPUTS=("$WORK/r-classes.jar" "$WORK/classes.jar")
 for j in "$BM"/aarx/*/classes.jar; do [ -f "$j" ] && DEX_INPUTS+=("$j"); done
 while read -r fname; do
   case "$fname" in
@@ -103,6 +116,13 @@ while read -r fname; do
 done < "$BM/deps-list.txt"
 mapfile -t DEX_FINAL < <(python3 "$BM/dedupe_jars.py" "$WORK/dexjars" "${DEX_INPUTS[@]}")
 "$BT/d8" --lib "$AJAR" --min-api 26 --output "$WORK/dex" "${DEX_FINAL[@]}"
+
+# --- Guard: the app R class MUST be in the dex output (M1 regression) --------
+if ! grep -aq 'Lcom/spectrix/spectielview/R\$drawable;' "$WORK"/dex/classes*.dex; then
+  echo "FATAL: com.spectrix.spectielview.R missing from dex output" >&2
+  exit 1
+fi
+echo "guard ok: app R class present in dex"
 
 # --- Assemble ----------------------------------------------------------------
 cp "$WORK/base.apk" "$WORK/unsigned.apk"
@@ -135,3 +155,7 @@ fi
 "$BT/apksigner" verify "$OUT/app-debug.apk"
 ls -lh "$OUT/app-debug.apk"
 "$BT/aapt2" dump badging "$OUT/app-debug.apk" | sed -n "1,4p"
+
+# --- Deliverable: bare filename at the repo root ------------------------------
+cp "$OUT/app-debug.apk" ../SpectielView2.apk
+sha256sum ../SpectielView2.apk
