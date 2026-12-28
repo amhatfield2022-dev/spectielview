@@ -40,6 +40,11 @@ DECIDED 2026-12-27 by Airen:
   the black S letter inside the wordmark itself — glass S + PECTRIX, one line,
   no separate graphic above. Merged version generated and committed
   (assets/logo-concepts/, the wide 2240px file); awaiting his final verdict.
+- Emblem DECIDED (2026-12-27): the SX-Orbit — sharp glass S, glass orbit ring
+  looping around it, bold cyan X blended behind the S ("this one is the one
+  I'm talking about looking great"). This is the compact stamp/merch mark.
+  Full-name lockups built from it: side-by-side (emblem + smaller PECTRIX,
+  cyan X) and stacked (emblem over smaller SPECTRIX, cyan X reaching up).
 
 ## Recommended design direction
 Bright glass, mostly white surfaces, dark readable text, cyan accents (Airen's favourite colour is white; cyan is his established tech accent). Not a dark HUD and not a Messenger clone.
