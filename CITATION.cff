@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you reference this work, please cite it as below."
+title: "SpectielView"
+version: 0.1.0
+date-released: 2026-12-27
+authors:
+  - family-names: Hatfield
+    given-names: Aaron
+    alias: Airen
+abstract: >-
+  A Messenger-style calling app by Spectrix in which contacts can be humans,
+  AI agents, devices, or rooms, and an AI agent can view the caller's screen
+  with permission during a voice call in order to guide them.
+keywords:
+  - real-time communication
+  - screen sharing
+  - AI agents
+  - voice calls
