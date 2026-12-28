@@ -85,3 +85,5 @@ Core surfaces:
 - Correction (2026-12-27 23:14): the SX emblem from the locked logo is the SPECTRIX brand mark. The SpectielView app icon must be DIFFERENT — a branch of the brand, same family, its own mark (Airen). Branch candidate: the logo's glass ribbon S and tilted orbit WITHOUT the X, one bright cyan glass sphere riding the orbit (assets/logo-concepts branch render 647cb917). The earlier spectielview-app-icon.webp (full emblem) stands as the brand emblem, not the app icon.
 
 - SpectielView app icon DECIDED (2026-12-27 23:16): Airen approved the branch icon — glass ribbon S + tilted orbit + glass EYE with cyan iris riding the orbit ("I like that", "Great job"). File: assets/spectielview-app-icon.webp. The full SX emblem is the Spectrix brand mark: assets/spectrix-brand-emblem.webp.
+
+Design previews approved so far (2026-12-27): Contacts ("I love it"), Call screen ("I like it"), AI permissions ("Perfect"). Share-confirmation card presented 23:22.
