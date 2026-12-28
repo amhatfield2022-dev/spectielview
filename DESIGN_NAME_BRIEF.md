@@ -31,6 +31,16 @@ DECIDED 2026-12-27 by Airen:
 2. Conduit — more futuristic; a live pipe for voice, video, and screen. Fits an agent/node look.
 3. Halo — warm and simple; ring motif for presence, calling, and sharing state.
 
+## Logo state (2026-12-27)
+
+- Wordmark: APPROVED by Airen — the futuristic dark SPECTRIX lettering with
+  the cyan stylised X (from prism concept 1). "I love this wording."
+- Graphic mark: prism REJECTED ("not so much on the graphic").
+- Airen's composition (2026-12-27): the glass ribbon S from concept 3 replaces
+  the black S letter inside the wordmark itself — glass S + PECTRIX, one line,
+  no separate graphic above. Merged version generated and committed
+  (assets/logo-concepts/, the wide 2240px file); awaiting his final verdict.
+
 ## Recommended design direction
 Bright glass, mostly white surfaces, dark readable text, cyan accents (Airen's favourite colour is white; cyan is his established tech accent). Not a dark HUD and not a Messenger clone.
 
