@@ -26,3 +26,7 @@ history travels with the work.
 - LiveKit (server, SDKs, Agents framework) — Apache-2.0.
 - Pipecat (agent pipeline) — BSD-2-Clause.
 - Android MediaProjection — platform API.
+
+## Public record
+
+- GitHub repository (public): https://github.com/amhatfield2022-dev/spectielview — created and first pushed 2026-12-27, account amhatfield2022-dev.
