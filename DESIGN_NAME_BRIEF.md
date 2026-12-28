@@ -45,6 +45,11 @@ DECIDED 2026-12-27 by Airen:
   I'm talking about looking great"). This is the compact stamp/merch mark.
   Full-name lockups built from it: side-by-side (emblem + smaller PECTRIX,
   cyan X) and stacked (emblem over smaller SPECTRIX, cyan X reaching up).
+- FINAL LOGO chosen (2026-12-27): the single-graphic SPECTRIX — big glass S,
+  big cyan X shifted right, small glass PECTRI woven low inside connecting
+  the two ("This one is it"). Bottom glass tube arc removed at his direction
+  (it connected nothing). Remaining edit, his call: make the X fully visible,
+  formed like the text in a reference picture he is sending next.
 
 ## Recommended design direction
 Bright glass, mostly white surfaces, dark readable text, cyan accents (Airen's favourite colour is white; cyan is his established tech accent). Not a dark HUD and not a Messenger clone.
