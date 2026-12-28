@@ -48,7 +48,7 @@ DECIDED 2026-12-27 by Airen:
 - FINAL LOGO chosen (2026-12-27): the single-graphic SPECTRIX — big glass S,
   big cyan X shifted right, small glass PECTRI woven low inside connecting
   the two ("This one is it"). Bottom glass tube arc removed at his direction
-  (it connected nothing). Remaining edit, his call: make the X fully visible,
+  (it connected nothing). Colors matched to the S-Orbit emblem palette (deeper vivid cyan/teal) at his direction. Remaining edit, his call: make the X fully visible,
   formed like the text in a reference picture he is sending next.
 
 ## Recommended design direction
